@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wave Function Collapse Lite</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Wave Function Collapse Lite</h1>
+    <p>Constraint-based tile generation with entropy-driven collapse and live backtracking hints.</p>
+  </header>
+
+  <main>
+    <section class="panel scene">
+      <h2>Generated Grid</h2>
+      <canvas id="grid" width="700" height="700"></canvas>
+    </section>
+
+    <section class="panel controls">
+      <h2>Controls</h2>
+      <label>Grid size
+        <input id="size" type="range" min="10" max="42" value="26" />
+      </label>
+      <label>Step speed (ms)
+        <input id="speed" type="range" min="5" max="220" value="35" />
+      </label>
+      <label>Random seed
+        <input id="seed" type="number" value="2025" />
+      </label>
+      <div class="actions">
+        <button id="run">Run</button>
+        <button id="pause">Pause</button>
+        <button id="step">Step</button>
+        <button id="reset">Reset</button>
+      </div>
+      <article class="stats">
+        <p>Collapsed: <strong id="collapsed">0</strong></p>
+        <p>Contradictions: <strong id="contradictions">0</strong></p>
+        <p>Status: <strong id="status">Idle</strong></p>
+      </article>
+      <p class="note">Tiles enforce directional compatibility (road/river/field). Lowest-entropy cells collapse first.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
